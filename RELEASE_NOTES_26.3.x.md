@@ -18,7 +18,7 @@ This build is not a Forge jar and is not an official upstream release.
 - `cluttered-3.0.3-26.3.x-0.1.0-fabric-unofficial.jar`
 - `cluttered-3.0.3-26.3.x-0.1.0-fabric-unofficial-sources.jar`
 
-## 🚀 Port Changes
+## ✨ Highlights
 
 - Updated the baseline to Minecraft 26.3, Fabric Loader 0.20.1, Fabric API 0.170.0+26.3, Loom 1.20.2, and Gradle 9.9.4.
 - Migrated loot tables, recipe advancements, tree features, and wandering trader trades to the 26.3 data formats.
