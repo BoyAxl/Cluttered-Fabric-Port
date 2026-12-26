@@ -3,7 +3,7 @@
   "package": "net.redchujelly.cluttered.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "BedBlockMixin",
+    "AbstractBedBlockMixin",
     "LivingEntityMixin",
     "ServerPlayerMixin"
   ],

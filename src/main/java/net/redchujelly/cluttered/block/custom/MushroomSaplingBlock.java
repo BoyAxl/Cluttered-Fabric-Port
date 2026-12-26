@@ -72,7 +72,7 @@ public class MushroomSaplingBlock extends SaplingBlock {
             return true;
         } else {
             return pLevel.getRawBrightness(pPos, 0) < 13
-                    && (blockstate.is(BlockTags.DIRT)
+                    && (blockstate.is(BlockTags.SUBSTRATE_OVERWORLD)
                     || blockstate.is(Blocks.MYCELIUM)
                     || blockstate.is(Blocks.SOUL_SOIL)
                     || blockstate.getBlock() instanceof PlanterBoxBlock);

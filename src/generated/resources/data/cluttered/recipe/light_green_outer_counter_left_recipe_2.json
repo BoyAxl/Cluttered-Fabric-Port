@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cluttered:kitchen_set_light_green_counter_outer_corner_right"
+  ],
+  "result": {
+    "id": "cluttered:kitchen_set_light_green_counter_outer_corner_left"
+  }
+}

@@ -1,10 +1,10 @@
-# Recetas de Cluttered 3.0.3 para Minecraft 26.2.x (es_CL)
+# Recetas de Cluttered 3.0.3 para Minecraft 26.3.x (es_CL)
 
 Documento de apoyo generado desde `src/generated/resources/data/cluttered/recipe`.
 
 Nota: el mod no trae una traducción oficial `es_cl.json`; los nombres en español de este documento son traducciones prácticas desde `en_us.json` y desde los IDs. El ID técnico aparece siempre entre paréntesis para que puedas buscar el objeto exacto en JEI/REI o en el libro de recetas.
 
-Total de recetas: `923`. Con forma: `631`. Sin forma: `81`. Horno: `1`. Cortapiedras: `210`.
+Total de recetas: `957`. Con forma: `648`. Sin forma: `98`. Horno: `1`. Cortapiedras: `210`.
 
 ## Cómo leer el documento
 
@@ -10903,6 +10903,425 @@ Ingredientes:
 - `f` = Feather (`minecraft:feather`)
 - `p` = etiqueta Tablones (`#minecraft:planks`)
 - `s` = etiqueta Varillas madera (`#forge:rods/wooden`)
+
+### Polaroid guirnalda A (`cluttered:garland_polaroid_a`) x4
+
+- Tipo: Mesa de crafteo - con forma
+
+Patrón:
+
+```text
+[s][s][s]
+[p][ ][p]
+[ ][p][ ]
+```
+
+Ingredientes:
+- `p` = `#cluttered:polaroid_picture`
+- `s` = `minecraft:string`
+
+### Polaroid guirnalda A (`cluttered:garland_polaroid_a`) x1
+
+- Tipo: Mesa de crafteo - sin forma
+
+Ingredientes sin forma:
+- Polaroid guirnalda B (`cluttered:garland_polaroid_b`)
+
+### Esquina exterior derecha de mesón de cocina marrón (`cluttered:kitchen_set_brown_counter_outer_corner_right`) x1
+
+- Tipo: Mesa de crafteo - con forma
+
+Patrón:
+
+```text
+[s][s][p]
+[p][d][p]
+[p][c][p]
+```
+
+Ingredientes:
+- `c` = `minecraft:chest`
+- `d` = `minecraft:brown_dye`
+- `p` = `#minecraft:planks`
+- `s` = `#minecraft:stone_crafting_materials`
+
+### Esquina exterior derecha de mesón de cocina marrón (`cluttered:kitchen_set_brown_counter_outer_corner_right`) x1
+
+- Tipo: Mesa de crafteo - sin forma
+
+Ingredientes sin forma:
+- Esquina exterior izquierda de mesón de cocina marrón (`cluttered:kitchen_set_brown_counter_outer_corner_left`)
+
+### Esquina exterior izquierda de mesón de cocina marrón (`cluttered:kitchen_set_brown_counter_outer_corner_left`) x1
+
+- Tipo: Mesa de crafteo - con forma
+
+Patrón:
+
+```text
+[p][s][s]
+[p][d][p]
+[p][c][p]
+```
+
+Ingredientes:
+- `c` = `minecraft:chest`
+- `d` = `minecraft:brown_dye`
+- `p` = `#minecraft:planks`
+- `s` = `#minecraft:stone_crafting_materials`
+
+### Esquina exterior izquierda de mesón de cocina marrón (`cluttered:kitchen_set_brown_counter_outer_corner_left`) x1
+
+- Tipo: Mesa de crafteo - sin forma
+
+Ingredientes sin forma:
+- Esquina exterior derecha de mesón de cocina marrón (`cluttered:kitchen_set_brown_counter_outer_corner_right`)
+
+### Esquina exterior derecha de mesón de cocina verde lima (`cluttered:kitchen_set_light_green_counter_outer_corner_right`) x1
+
+- Tipo: Mesa de crafteo - con forma
+
+Patrón:
+
+```text
+[s][s][p]
+[p][d][p]
+[p][c][p]
+```
+
+Ingredientes:
+- `c` = `minecraft:chest`
+- `d` = `minecraft:lime_dye`
+- `p` = `#minecraft:planks`
+- `s` = `#minecraft:stone_crafting_materials`
+
+### Esquina exterior derecha de mesón de cocina verde lima (`cluttered:kitchen_set_light_green_counter_outer_corner_right`) x1
+
+- Tipo: Mesa de crafteo - sin forma
+
+Ingredientes sin forma:
+- Esquina exterior izquierda de mesón de cocina verde lima (`cluttered:kitchen_set_light_green_counter_outer_corner_left`)
+
+### Esquina exterior izquierda de mesón de cocina verde lima (`cluttered:kitchen_set_light_green_counter_outer_corner_left`) x1
+
+- Tipo: Mesa de crafteo - con forma
+
+Patrón:
+
+```text
+[p][s][s]
+[p][d][p]
+[p][c][p]
+```
+
+Ingredientes:
+- `c` = `minecraft:chest`
+- `d` = `minecraft:lime_dye`
+- `p` = `#minecraft:planks`
+- `s` = `#minecraft:stone_crafting_materials`
+
+### Esquina exterior izquierda de mesón de cocina verde lima (`cluttered:kitchen_set_light_green_counter_outer_corner_left`) x1
+
+- Tipo: Mesa de crafteo - sin forma
+
+Ingredientes sin forma:
+- Esquina exterior derecha de mesón de cocina verde lima (`cluttered:kitchen_set_light_green_counter_outer_corner_right`)
+
+### Esquina exterior derecha de mesón de cocina rosado (`cluttered:kitchen_set_pink_counter_outer_corner_right`) x1
+
+- Tipo: Mesa de crafteo - con forma
+
+Patrón:
+
+```text
+[s][s][p]
+[p][d][p]
+[p][c][p]
+```
+
+Ingredientes:
+- `c` = `minecraft:chest`
+- `d` = `minecraft:pink_dye`
+- `p` = `#minecraft:planks`
+- `s` = `#minecraft:stone_crafting_materials`
+
+### Esquina exterior derecha de mesón de cocina rosado (`cluttered:kitchen_set_pink_counter_outer_corner_right`) x1
+
+- Tipo: Mesa de crafteo - sin forma
+
+Ingredientes sin forma:
+- Esquina exterior izquierda de mesón de cocina rosado (`cluttered:kitchen_set_pink_counter_outer_corner_left`)
+
+### Esquina exterior izquierda de mesón de cocina rosado (`cluttered:kitchen_set_pink_counter_outer_corner_left`) x1
+
+- Tipo: Mesa de crafteo - con forma
+
+Patrón:
+
+```text
+[p][s][s]
+[p][d][p]
+[p][c][p]
+```
+
+Ingredientes:
+- `c` = `minecraft:chest`
+- `d` = `minecraft:pink_dye`
+- `p` = `#minecraft:planks`
+- `s` = `#minecraft:stone_crafting_materials`
+
+### Esquina exterior izquierda de mesón de cocina rosado (`cluttered:kitchen_set_pink_counter_outer_corner_left`) x1
+
+- Tipo: Mesa de crafteo - sin forma
+
+Ingredientes sin forma:
+- Esquina exterior derecha de mesón de cocina rosado (`cluttered:kitchen_set_pink_counter_outer_corner_right`)
+
+### Esquina exterior derecha de mesón de cocina morado (`cluttered:kitchen_set_purple_counter_outer_corner_right`) x1
+
+- Tipo: Mesa de crafteo - con forma
+
+Patrón:
+
+```text
+[s][s][p]
+[p][d][p]
+[p][c][p]
+```
+
+Ingredientes:
+- `c` = `minecraft:chest`
+- `d` = `minecraft:purple_dye`
+- `p` = `#minecraft:planks`
+- `s` = `#minecraft:stone_crafting_materials`
+
+### Esquina exterior derecha de mesón de cocina morado (`cluttered:kitchen_set_purple_counter_outer_corner_right`) x1
+
+- Tipo: Mesa de crafteo - sin forma
+
+Ingredientes sin forma:
+- Esquina exterior izquierda de mesón de cocina morado (`cluttered:kitchen_set_purple_counter_outer_corner_left`)
+
+### Esquina exterior izquierda de mesón de cocina morado (`cluttered:kitchen_set_purple_counter_outer_corner_left`) x1
+
+- Tipo: Mesa de crafteo - con forma
+
+Patrón:
+
+```text
+[p][s][s]
+[p][d][p]
+[p][c][p]
+```
+
+Ingredientes:
+- `c` = `minecraft:chest`
+- `d` = `minecraft:purple_dye`
+- `p` = `#minecraft:planks`
+- `s` = `#minecraft:stone_crafting_materials`
+
+### Esquina exterior izquierda de mesón de cocina morado (`cluttered:kitchen_set_purple_counter_outer_corner_left`) x1
+
+- Tipo: Mesa de crafteo - sin forma
+
+Ingredientes sin forma:
+- Esquina exterior derecha de mesón de cocina morado (`cluttered:kitchen_set_purple_counter_outer_corner_right`)
+
+### Esquina exterior derecha de mesón de cocina blanco (`cluttered:kitchen_set_white_counter_outer_corner_right`) x1
+
+- Tipo: Mesa de crafteo - con forma
+
+Patrón:
+
+```text
+[s][s][p]
+[p][d][p]
+[p][c][p]
+```
+
+Ingredientes:
+- `c` = `minecraft:chest`
+- `d` = `minecraft:white_dye`
+- `p` = `#minecraft:planks`
+- `s` = `#minecraft:stone_crafting_materials`
+
+### Esquina exterior derecha de mesón de cocina blanco (`cluttered:kitchen_set_white_counter_outer_corner_right`) x1
+
+- Tipo: Mesa de crafteo - sin forma
+
+Ingredientes sin forma:
+- Esquina exterior izquierda de mesón de cocina blanco (`cluttered:kitchen_set_white_counter_outer_corner_left`)
+
+### Esquina exterior izquierda de mesón de cocina blanco (`cluttered:kitchen_set_white_counter_outer_corner_left`) x1
+
+- Tipo: Mesa de crafteo - con forma
+
+Patrón:
+
+```text
+[p][s][s]
+[p][d][p]
+[p][c][p]
+```
+
+Ingredientes:
+- `c` = `minecraft:chest`
+- `d` = `minecraft:white_dye`
+- `p` = `#minecraft:planks`
+- `s` = `#minecraft:stone_crafting_materials`
+
+### Esquina exterior izquierda de mesón de cocina blanco (`cluttered:kitchen_set_white_counter_outer_corner_left`) x1
+
+- Tipo: Mesa de crafteo - sin forma
+
+Ingredientes sin forma:
+- Esquina exterior derecha de mesón de cocina blanco (`cluttered:kitchen_set_white_counter_outer_corner_right`)
+
+### Esquina exterior derecha de mesón de cocina amarillo (`cluttered:kitchen_set_yellow_counter_outer_corner_right`) x1
+
+- Tipo: Mesa de crafteo - con forma
+
+Patrón:
+
+```text
+[s][s][p]
+[p][d][p]
+[p][c][p]
+```
+
+Ingredientes:
+- `c` = `minecraft:chest`
+- `d` = `minecraft:yellow_dye`
+- `p` = `#minecraft:planks`
+- `s` = `#minecraft:stone_crafting_materials`
+
+### Esquina exterior derecha de mesón de cocina amarillo (`cluttered:kitchen_set_yellow_counter_outer_corner_right`) x1
+
+- Tipo: Mesa de crafteo - sin forma
+
+Ingredientes sin forma:
+- Esquina exterior izquierda de mesón de cocina amarillo (`cluttered:kitchen_set_yellow_counter_outer_corner_left`)
+
+### Esquina exterior izquierda de mesón de cocina amarillo (`cluttered:kitchen_set_yellow_counter_outer_corner_left`) x1
+
+- Tipo: Mesa de crafteo - con forma
+
+Patrón:
+
+```text
+[p][s][s]
+[p][d][p]
+[p][c][p]
+```
+
+Ingredientes:
+- `c` = `minecraft:chest`
+- `d` = `minecraft:yellow_dye`
+- `p` = `#minecraft:planks`
+- `s` = `#minecraft:stone_crafting_materials`
+
+### Esquina exterior izquierda de mesón de cocina amarillo (`cluttered:kitchen_set_yellow_counter_outer_corner_left`) x1
+
+- Tipo: Mesa de crafteo - sin forma
+
+Ingredientes sin forma:
+- Esquina exterior derecha de mesón de cocina amarillo (`cluttered:kitchen_set_yellow_counter_outer_corner_right`)
+
+### Mesón gato negro izquierdo (`cluttered:black_cat_counter_left_door`) x1
+
+- Tipo: Mesa de crafteo - con forma
+
+Patrón:
+
+```text
+[t][t][t]
+[p][p][c]
+[p][p][p]
+```
+
+Ingredientes:
+- `c` = `minecraft:chest`
+- `p` = `cluttered:willow_planks`
+- `t` = `cluttered:subway_tiles_purple`
+
+### Mesón gato negro izquierdo (`cluttered:black_cat_counter_left_door`) x1
+
+- Tipo: Mesa de crafteo - sin forma
+
+Ingredientes sin forma:
+- Mesón gato negro derecho (`cluttered:black_cat_counter_right_door`)
+
+### Mesón gato negro derecho (`cluttered:black_cat_counter_right_door`) x1
+
+- Tipo: Mesa de crafteo - con forma
+
+Patrón:
+
+```text
+[t][t][t]
+[c][p][p]
+[p][p][p]
+```
+
+Ingredientes:
+- `c` = `minecraft:chest`
+- `p` = `cluttered:willow_planks`
+- `t` = `cluttered:subway_tiles_purple`
+
+### Mesón gato negro derecho (`cluttered:black_cat_counter_right_door`) x1
+
+- Tipo: Mesa de crafteo - sin forma
+
+Ingredientes sin forma:
+- Mesón gato negro izquierdo (`cluttered:black_cat_counter_left_door`)
+
+### Mesón Sweetheart izquierdo (`cluttered:sweetheart_counter_left_door`) x1
+
+- Tipo: Mesa de crafteo - con forma
+
+Patrón:
+
+```text
+[t][t][t]
+[p][p][c]
+[p][p][p]
+```
+
+Ingredientes:
+- `c` = `minecraft:chest`
+- `p` = `minecraft:jungle_planks`
+- `t` = `cluttered:marble_subway_tiles`
+
+### Mesón Sweetheart izquierdo (`cluttered:sweetheart_counter_left_door`) x1
+
+- Tipo: Mesa de crafteo - sin forma
+
+Ingredientes sin forma:
+- Mesón Sweetheart derecho (`cluttered:sweetheart_counter_right_door`)
+
+### Mesón Sweetheart derecho (`cluttered:sweetheart_counter_right_door`) x1
+
+- Tipo: Mesa de crafteo - con forma
+
+Patrón:
+
+```text
+[t][t][t]
+[c][p][p]
+[p][p][p]
+```
+
+Ingredientes:
+- `c` = `minecraft:chest`
+- `p` = `minecraft:jungle_planks`
+- `t` = `cluttered:marble_subway_tiles`
+
+### Mesón Sweetheart derecho (`cluttered:sweetheart_counter_right_door`) x1
+
+- Tipo: Mesa de crafteo - sin forma
+
+Ingredientes sin forma:
+- Mesón Sweetheart izquierdo (`cluttered:sweetheart_counter_left_door`)
 
 ## blocks
 

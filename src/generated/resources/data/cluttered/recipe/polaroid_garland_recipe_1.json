@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "p": "#cluttered:polaroid_picture",
+    "s": "minecraft:string"
+  },
+  "pattern": [
+    "sss",
+    "p p",
+    " p "
+  ],
+  "result": {
+    "count": 4,
+    "id": "cluttered:garland_polaroid_a"
+  },
+  "show_notification": false
+}

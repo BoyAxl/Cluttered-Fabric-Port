@@ -102,15 +102,7 @@ public class MushroomBedBlock extends MultiblockBedBlock{
 
                 return InteractionResult.SUCCESS;
             } else {
-                BlockPos sleepPos = pPos;
-                BlockState sleepState = pState;
-                var sleepResult = pPlayer.startSleepInBed(sleepPos);
-                sleepResult.ifLeft((sleepingProblem) -> {
-                    if (sleepingProblem.message() != null) {
-                        pPlayer.sendOverlayMessage(sleepingProblem.message());
-                    }
-                });
-                sleepResult.ifRight((unit) -> pLevel.setBlock(sleepPos, sleepState.setValue(OCCUPIED, true), 3));
+                sleepInBed(pState, pLevel, pPos, pPlayer);
             }
             return InteractionResult.SUCCESS;
         }

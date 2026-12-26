@@ -5,6 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -53,7 +54,7 @@ public class KitchenSinkBlock extends SmallFurnitureBlock{
                 } else if (pPlayer.addItem(filledItem)) {
                     itemStack.shrink(1);
                 } else {
-                    pPlayer.drop(filledItem, true);
+                    pPlayer.drop(filledItem, true, Prediction.SERVER_ONLY);
                     itemStack.shrink(1);
                 }
                 pLevel.playSound(null, pPos, sound, SoundSource.BLOCKS);

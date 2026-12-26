@@ -8,11 +8,14 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.AbstractBedBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -27,6 +30,8 @@ import org.jetbrains.annotations.Nullable;
 
 public class MultiblockBedBlock extends MultiblockPlacer{
     private static final VoxelShape SHAPE = Block.box(0,0,0,16,9,16);
+    // Mattress height, the same for every bed even when its headboard makes the shape taller.
+    public static final double SLEEP_HEIGHT = 9.0 / 16.0;
     public static final BooleanProperty OCCUPIED = BlockStateProperties.OCCUPIED;
 
     public static final IntegerProperty MULTIBLOCK_PART = IntegerProperty.create("part", 1, 6);
@@ -107,22 +112,29 @@ public class MultiblockBedBlock extends MultiblockPlacer{
 
                 return InteractionResult.SUCCESS;
             } else {
-                BlockPos sleepPos = pPos;
-                BlockState sleepState = pState;
-                var sleepResult = pPlayer.startSleepInBed(sleepPos);
-                sleepResult.ifLeft((sleepingProblem) -> {
-                    if (sleepingProblem.message() != null) {
-                        pPlayer.sendOverlayMessage(sleepingProblem.message());
-                    }
-                });
-                sleepResult.ifRight((unit) -> pLevel.setBlock(sleepPos, sleepState.setValue(OCCUPIED, true), 3));
+                sleepInBed(pState, pLevel, pPos, pPlayer);
             }
             return InteractionResult.SUCCESS;
         }
     }
 
+    // Vanilla marks the bed as occupied inside LivingEntity#startSleeping, which LivingEntityMixin opens up to these blocks.
+    protected static void sleepInBed(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer) {
+        AbstractBedBlock vanillaBed = getVanillaBed();
+        pPlayer.startSleepInBed(vanillaBed, pState, vanillaBed.getBedRule(pLevel, pPos), pPos).ifLeft(problem -> {
+            if (problem.message() != null) {
+                pPlayer.sendOverlayMessage(problem.message());
+            }
+        });
+    }
+
+    // Stand-in for vanilla code that only accepts an AbstractBedBlock; Cluttered beds can't extend it because of their "part" property.
+    public static AbstractBedBlock getVanillaBed() {
+        return (AbstractBedBlock) Blocks.BED.pick(DyeColor.WHITE);
+    }
+
     public static boolean canSetSpawn(Level pLevel) {
-        return !pLevel.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.BED_RULE, net.minecraft.core.BlockPos.ZERO).explodes();
+        return !getVanillaBed().getBedRule(pLevel, BlockPos.ZERO).destroyOnUse();
     }
 
     public void fallOn(Level pLevel, BlockState pState, BlockPos pPos, Entity pEntity, double pFallDistance) {

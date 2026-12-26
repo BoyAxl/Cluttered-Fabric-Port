@@ -2,11 +2,11 @@
   "pack": {
     "description": "${mod_id} resources",
     "max_format": [
-      101,
-      1
+      121,
+      0
     ],
     "min_format": [
-      101,
+      97,
       1
     ]
   }

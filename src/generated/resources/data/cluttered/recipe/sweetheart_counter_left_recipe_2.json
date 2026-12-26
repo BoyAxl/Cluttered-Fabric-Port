@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cluttered:sweetheart_counter_right_door"
+  ],
+  "result": {
+    "id": "cluttered:sweetheart_counter_left_door"
+  }
+}

@@ -12,7 +12,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.AbstractBedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -339,7 +339,7 @@ public class HandDrillItem extends Item {
 
     private BlockState getNextBlock(BlockState block) {
         if (BLOCK_CYCLE_MAP.containsKey(block.getBlock())) {
-            return BLOCK_CYCLE_MAP.get(block.getBlock()).defaultBlockState();
+            return BLOCK_CYCLE_MAP.get(block.getBlock()).withPropertiesOf(block);
         }
         return null;
     }
@@ -352,12 +352,12 @@ public class HandDrillItem extends Item {
         BlockState nextState = getNextBlock(state);
         if (pContext.getPlayer().isCrouching()){
             if (!level.isClientSide()) {
-                if (state.getBlock() instanceof MultiblockPlacer || state.getBlock() instanceof BedBlock){
+                if (state.getBlock() instanceof MultiblockPlacer || state.getBlock() instanceof AbstractBedBlock){
                     return InteractionResult.CONSUME;
                 }
                 else if (state.getBlock() instanceof BracketBlock){
                     level.setBlock(pos, state.setValue(BracketBlock.OFFSET, !state.getValue(BracketBlock.OFFSET)), 2);
-                    level.playSound(null, pos, SoundEvents.AXE_SCRAPE, SoundSource.BLOCKS);
+                    level.playSound(null, pos, SoundEvents.AXE_SCRAPE.value(), SoundSource.BLOCKS);
                     return InteractionResult.SUCCESS;
                 }
                 if (state.hasProperty(BlockStateProperties.FACING)) {
@@ -398,7 +398,7 @@ public class HandDrillItem extends Item {
         else if (facing == Direction.DOWN) {facing = Direction.NORTH;}
         else {facing = facing.getClockWise();}
         level.setBlock(pos, state.setValue(BlockStateProperties.FACING, facing), 2);
-        level.playSound(null, pos, SoundEvents.AXE_SCRAPE, SoundSource.BLOCKS);
+        level.playSound(null, pos, SoundEvents.AXE_SCRAPE.value(), SoundSource.BLOCKS);
     }
 
     private static void axisRotation(BlockState state, Level level, BlockPos pos){
@@ -408,7 +408,7 @@ public class HandDrillItem extends Item {
         else if (axis == Direction.Axis.Y){axis = Direction.Axis.Z;}
         else axis = Direction.Axis.X;
         level.setBlock(pos, state.setValue(BlockStateProperties.AXIS, axis), 2);
-        level.playSound(null, pos, SoundEvents.AXE_SCRAPE, SoundSource.BLOCKS);
+        level.playSound(null, pos, SoundEvents.AXE_SCRAPE.value(), SoundSource.BLOCKS);
     }
 
     private static void horizontalFacingRotation(BlockState state, Level level, BlockPos pos) {
@@ -416,7 +416,7 @@ public class HandDrillItem extends Item {
         Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
         facing = facing.getClockWise();
         level.setBlock(pos, state.setValue(BlockStateProperties.HORIZONTAL_FACING, facing), 2);
-        level.playSound(null, pos, SoundEvents.AXE_SCRAPE, SoundSource.BLOCKS);
+        level.playSound(null, pos, SoundEvents.AXE_SCRAPE.value(), SoundSource.BLOCKS);
     }
 
     private static void horizontalAxisRotation(BlockState state, Level level, BlockPos pos){
@@ -425,7 +425,7 @@ public class HandDrillItem extends Item {
         if (axis == Direction.Axis.X) {axis = Direction.Axis.Z;}
         else axis = Direction.Axis.X;
         level.setBlock(pos, state.setValue(BlockStateProperties.HORIZONTAL_AXIS, axis), 2);
-        level.playSound(null, pos, SoundEvents.AXE_SCRAPE, SoundSource.BLOCKS);
+        level.playSound(null, pos, SoundEvents.AXE_SCRAPE.value(), SoundSource.BLOCKS);
     }
 
     private BlockState swapAxisAndFacing(BlockState state, BlockState nextState, Direction playerFacing){

@@ -1,8 +1,9 @@
 package net.redchujelly.cluttered.setup;
 
+import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
+import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
-import net.fabricmc.fabric.api.registry.FuelValueEvents;
-import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
@@ -12,6 +13,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.levelgen.feature.stateproviders.CopyPropertiesProvider;
 import net.redchujelly.cluttered.platform.BusGroup;
 import net.redchujelly.cluttered.platform.DeferredRegister;
 import net.redchujelly.cluttered.platform.FabricRegistries;
@@ -2360,9 +2362,9 @@ public class BlockRegistration {
     }
 
     private static void registerFuelValues() {
-        FuelValueEvents.BUILD.register((builder, context) -> {
+        DefaultItemComponentEvents.MODIFY.register(context -> {
             for (FuelEntry entry : FUEL_ITEMS) {
-                builder.add(entry.item().get(), entry.burnTime());
+                context.modify(entry.item().get(), builder -> builder.set(DataComponents.COOKING_FUEL, ItemRegistration.cookingFuel(entry.burnTime())));
             }
         });
     }
@@ -2404,7 +2406,7 @@ public class BlockRegistration {
             if (block instanceof CustomLogLikeBlock logLikeBlock) {
                 Block strippedBlock = logLikeBlock.getFabricStrippedCounterpart();
                 if (strippedBlock != null) {
-                    StrippableBlockRegistry.registerCopyState(block, strippedBlock);
+                    BlockTransformerHelper.registerStripping(block, new CopyPropertiesProvider(strippedBlock));
                 }
             }
         }

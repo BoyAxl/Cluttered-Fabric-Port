@@ -63,21 +63,21 @@ Use this format:
 cluttered-<upstream-version>-<minecraft-version>-<port-version>-fabric-unofficial.jar
 ```
 
-Use `26.2.x` for a jar that is built against the 26.2 baseline and declares support for the whole 26.2 patch line. In `fabric.mod.json`, `~26.2` resolves through Fabric Loader as `>=26.2 <26.3`.
+Use `26.3.x` for a jar that is built against the 26.3 baseline and declares support for the whole 26.3 patch line. In `fabric.mod.json`, `~26.3` resolves through Fabric Loader as `>=26.3 <26.4`.
 
 For this port, the current compatibility release is:
 
 ```properties
-mod_version=3.0.3-26.2.x-0.1.1-fabric-unofficial
+mod_version=3.0.3-26.3.x-0.1.0-fabric-unofficial
 ```
 
 That produces:
 
 ```text
-cluttered-3.0.3-26.2.x-0.1.1-fabric-unofficial.jar
+cluttered-3.0.3-26.3.x-0.1.0-fabric-unofficial.jar
 ```
 
-Future small fixes should become `0.1.2`, `0.1.3`, and so on. Use `0.2.0` when the port gets another larger feature or compatibility update.
+Future small fixes should become `0.1.1`, `0.1.2`, and so on. Use `0.2.0` when the port gets another larger feature or compatibility update.
 
 ## Publishing a new version
 
@@ -89,7 +89,7 @@ Future small fixes should become `0.1.2`, `0.1.3`, and so on. Use `0.2.0` when t
 For example:
 
 ```text
-v3.0.3-26.2.x-0.1.1-fabric-unofficial
+v3.0.3-26.3.x-0.1.0-fabric-unofficial
 ```
 
 5. Set the release title.
@@ -97,13 +97,13 @@ v3.0.3-26.2.x-0.1.1-fabric-unofficial
 For example:
 
 ```text
-Cluttered 3.0.3 - 26.2.x Fabric 0.1.1 (Unofficial Port)
+Cluttered 3.0.3 - 26.3.x Fabric 0.1.0 (Unofficial Port)
 ```
 
 6. Write the changelog in the release body.
 7. Click Publish release.
 
-GitHub Actions will build the mod, attach the jar to the GitHub Release, and upload the same jar to CurseForge project `1545340`. If Modrinth credentials are configured, it will also upload the same jar to Modrinth. The GitHub Release body becomes the platform changelog. The publish workflow targets the Minecraft release range `[26.2,26.3)`, so new `26.2.x` patch releases should be picked up automatically by `mc-publish` once CurseForge and Modrinth expose them.
+GitHub Actions will build the mod, attach the jar to the GitHub Release, and upload the same jar to CurseForge project `1545340`. If Modrinth credentials are configured, it will also upload the same jar to Modrinth. The GitHub Release body becomes the platform changelog. The publish workflow targets the Minecraft release range `[26.2,26.3)`, so new `26.2.x` patch releases should be picked up automatically by `mc-publish` once CurseForge and Modrinth expose them. Update that range in `.github/workflows/publish-curseforge.yml` before publishing a `26.3.x` release.
 
 Modrinth version numbers have a stricter length limit than GitHub tags. The workflow keeps the full tag for GitHub and CurseForge, but publishes Modrinth using the same version without the leading `v` and trailing `-unofficial`.
 
@@ -117,7 +117,7 @@ Use this when a GitHub Release already exists and only Modrinth needs to be back
 4. Set `tag` to the existing release tag, for example:
 
 ```text
-v3.0.3-26.2.x-0.1.1-fabric-unofficial
+v3.0.3-26.3.x-0.1.0-fabric-unofficial
 ```
 
 5. Set `publish_curseforge` to `false`.
