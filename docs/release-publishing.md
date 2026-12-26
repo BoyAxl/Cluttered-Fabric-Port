@@ -103,7 +103,7 @@ Cluttered 3.0.3 - 26.4.x Fabric 0.1.0 (Unofficial Port)
 6. Write the changelog in the release body.
 7. Click Publish release.
 
-GitHub Actions will build the mod, attach the jar to the GitHub Release, and upload the same jar to CurseForge project `1545340`. If Modrinth credentials are configured, it will also upload the same jar to Modrinth. The GitHub Release body becomes the platform changelog. The publish workflow targets the Minecraft release range `[26.3,26.4)`, so new `26.3.x` patch releases should be picked up automatically by `mc-publish` once CurseForge and Modrinth expose them. Update that range in `.github/workflows/publish-curseforge.yml` when the port moves to another Minecraft line.
+GitHub Actions will build the mod, attach the jar to the GitHub Release, and upload the same jar to CurseForge project `1545340`. If Modrinth credentials are configured, it will also upload the same jar to Modrinth. The GitHub Release body becomes the platform changelog. The publish workflow targets the Minecraft release range `[26.4,26.5)`, so new `26.4.x` patch releases should be picked up automatically by `mc-publish` once CurseForge and Modrinth expose them. Update that range in `.github/workflows/publish-curseforge.yml` when the port moves to another Minecraft line.
 
 Modrinth version numbers have a stricter length limit than GitHub tags. The workflow keeps the full tag for GitHub and CurseForge, but publishes Modrinth using the same version without the leading `v` and trailing `-unofficial`.
 
