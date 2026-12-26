@@ -339,7 +339,7 @@ public class HandDrillItem extends Item {
 
     private BlockState getNextBlock(BlockState block) {
         if (BLOCK_CYCLE_MAP.containsKey(block.getBlock())) {
-            return BLOCK_CYCLE_MAP.get(block.getBlock()).defaultBlockState();
+            return BLOCK_CYCLE_MAP.get(block.getBlock()).withPropertiesOf(block);
         }
         return null;
     }

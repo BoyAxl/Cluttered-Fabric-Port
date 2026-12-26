@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cluttered:red_mushroom_bookshelf"
+        "recipe": "cluttered:bookcases/red_mushroom_bookshelf"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "cluttered:red_mushroom_bookshelf"
+      "cluttered:bookcases/red_mushroom_bookshelf"
     ]
   }
 }

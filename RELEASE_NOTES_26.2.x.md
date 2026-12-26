@@ -1,4 +1,4 @@
-# 🪧 Cluttered 3.0.3 - Fabric 26.2.x Unofficial Port
+# 🐛 Cluttered 3.0.3 - Fabric 26.2.x Unofficial Port
 
 This is an unofficial Fabric port of Cluttered 3.0.3 for Minecraft 26.2.x.
 
@@ -15,26 +15,25 @@ This build is not a Forge jar and is not an official upstream release.
 
 ## 🧱 Included Artifacts
 
-- `cluttered-3.0.3-26.2.x-0.1.1-fabric-unofficial.jar`
-- `cluttered-3.0.3-26.2.x-0.1.1-fabric-unofficial-sources.jar`
+- `cluttered-3.0.3-26.2.x-0.1.2-fabric-unofficial.jar`
+- `cluttered-3.0.3-26.2.x-0.1.2-fabric-unofficial-sources.jar`
 
-## 🪧 Fixes
+## 🐛 Fixes
 
-- Fixed all Cluttered standing, wall, hanging, and wall-hanging signs being invisible in Minecraft 26.2.x.
-- Fixed missing-texture backgrounds in the sign and hanging-sign text editors.
-- Cluttered hanging signs now open the vanilla hanging-sign editor and use its line spacing, text width, and interaction sound.
-
-## 🧩 Technical Details
-
-- Migrated Cluttered sign blockstates, models, and textures to Minecraft 26.2's block-model rendering format.
-- Preserved vanilla sign editor behavior and texture lookup for non-Cluttered wood types.
-- Kept the editor hooks chainable so other mods can continue extending the same vanilla methods.
+- Seven Cluttered bookshelf recipes no longer craft the vanilla bookshelf. The vanilla recipe is unchanged.
+- Restored 34 recipes from the original mod that were missing in the Fabric port: outer corner counters, left and right door counters, and polaroid garlands.
+- Cluttered saplings can be found again in dungeon, bonus, village house, mineshaft, and shipwreck supply chests, with the original mod's chances.
+- Mushroom caps drop their saplings again, and Cluttered windows require Silk Touch again, as in the original mod.
+- Cluttered mushroom saplings spread on grass blocks again.
+- Tarrey Town planters accept plants again.
+- The hand drill keeps a block's orientation when cycling variants.
+- Lit shelf candles play their ambient sound again.
 
 ## 🧪 Testing Status
 
-- `sh ./gradlew clean build` completed successfully against the 26.2 baseline.
-- The release jar was placed in `/Users/axlboy/Documents/curseforge/minecraft/Instances/NetTestFabric/mods`.
-- In-game testing confirmed that Cluttered signs render and their text editors display correctly.
+- `sh ./gradlew build` completed successfully against the 26.2 baseline.
+- Automated server checks covered recipes, chest loot, block drops, planters, mushroom spreading, tree growth, the hand drill, beds, and signs.
+- The jar was placed in `NetTestFabric/mods`.
 
 ## 📝 Notes
 

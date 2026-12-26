@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cluttered:black_cat_counter_left_door"
+  ],
+  "result": {
+    "id": "cluttered:black_cat_counter_right_door"
+  }
+}

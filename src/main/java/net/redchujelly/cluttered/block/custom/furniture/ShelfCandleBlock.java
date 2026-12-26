@@ -79,7 +79,7 @@ public class ShelfCandleBlock extends SmallFurnitureBlock{
             if (random < .3f){
                 pLevel.addParticle(ParticleTypes.SMOKE, pPos.getX() + offset.x, pPos.getY() + offset.y, pPos.getZ() + offset.z, 0, 0, 0);
                 if (random < 0.17f){
-                    pLevel.playSound(null, pPos, SoundEvents.CANDLE_AMBIENT, SoundSource.BLOCKS, 1.0F + pRandom.nextFloat(), pRandom.nextFloat() * 0.7F + 0.3F);
+                    pLevel.playLocalSound(pPos, SoundEvents.CANDLE_AMBIENT, SoundSource.BLOCKS, 1.0F + pRandom.nextFloat(), pRandom.nextFloat() * 0.7F + 0.3F, false);
                 }
             }
             pLevel.addParticle(ParticleTypes.SMALL_FLAME, pPos.getX() + offset.x, pPos.getY() + offset.y, pPos.getZ() + offset.z, 0, 0, 0);

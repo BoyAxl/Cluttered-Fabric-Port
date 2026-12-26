@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cluttered:sycamore_bookshelf"
+        "recipe": "cluttered:bookcases/sycamore_bookshelf"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "cluttered:sycamore_bookshelf"
+      "cluttered:bookcases/sycamore_bookshelf"
     ]
   }
 }

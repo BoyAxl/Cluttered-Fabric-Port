@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cluttered:flowering_crabapple_bookshelf"
+        "recipe": "cluttered:bookcases/flowering_crabapple_bookshelf"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "cluttered:flowering_crabapple_bookshelf"
+      "cluttered:bookcases/flowering_crabapple_bookshelf"
     ]
   }
 }

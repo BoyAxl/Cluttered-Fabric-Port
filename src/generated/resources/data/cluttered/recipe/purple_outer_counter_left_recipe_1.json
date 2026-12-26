@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": "minecraft:chest",
+    "d": "minecraft:purple_dye",
+    "p": "#minecraft:planks",
+    "s": "#minecraft:stone_crafting_materials"
+  },
+  "pattern": [
+    "pss",
+    "pdp",
+    "pcp"
+  ],
+  "result": {
+    "id": "cluttered:kitchen_set_purple_counter_outer_corner_left"
+  },
+  "show_notification": false
+}

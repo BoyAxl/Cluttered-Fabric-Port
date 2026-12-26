@@ -5,6 +5,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.registry.CompostableRegistry;
 import net.redchujelly.cluttered.platform.BusGroup;
 import net.redchujelly.cluttered.setup.BlockRegistration;
+import net.redchujelly.cluttered.setup.ChestLootRegistration;
 import net.redchujelly.cluttered.setup.CreativeTabRegistration;
 import net.redchujelly.cluttered.setup.EntityTypeRegistration;
 import net.redchujelly.cluttered.setup.FoliagePlacerTypeRegistration;
@@ -36,6 +37,7 @@ public class Cluttered implements ModInitializer {
 
         ItemRegistration.registerFabricContent();
         BlockRegistration.registerFabricContent();
+        ChestLootRegistration.register();
         commonSetup();
         LOGGER.info("Loaded Cluttered Fabric port");
     }
