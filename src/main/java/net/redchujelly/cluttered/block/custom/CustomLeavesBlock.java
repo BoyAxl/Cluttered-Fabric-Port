@@ -4,12 +4,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.LeavesBlock;
-import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.Optional;
 
 public class CustomLeavesBlock extends LeavesBlock {
     public CustomLeavesBlock(Properties pProperties) {
-        super(AmbientLeavesBlockSoundPlayer.noAmbientSound(), pProperties);
+        super(Optional.empty(), pProperties);
     }
 
     public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {

@@ -4,13 +4,13 @@
 
 The GitHub repository for the Cluttered mod.
 
-Cluttered is a furniture and decoration mod originally created by blake and YellowChuJelly. This repository is currently carrying an unofficial Fabric port of Cluttered 3.0.3 for Minecraft 26.3.x.
+Cluttered is a furniture and decoration mod originally created by blake and YellowChuJelly. This repository is currently carrying an unofficial Fabric port of Cluttered 3.0.3 for Minecraft 26.4.x.
 
 ## Unofficial Fabric Port
 
 This branch targets:
 
-- Minecraft 26.3.x
+- Minecraft 26.4.x
 - Fabric Loader 0.20.1 or newer
 - Fabric API 0.170.0 or newer
 - Java 25
@@ -18,7 +18,7 @@ This branch targets:
 The generated jar uses an `unofficial` suffix so it is easy to distinguish from official releases:
 
 ```text
-build/libs/cluttered-3.0.3-26.3.x-0.1.0-fabric-unofficial.jar
+build/libs/cluttered-3.0.3-26.4.x-0.1.0-fabric-unofficial.jar
 ```
 
 This is not an official upstream release, and it is not a Forge jar.
@@ -80,13 +80,13 @@ build/libs/
 
 ## Testing Notes
 
-This branch is being prepared for Minecraft 26.3 with Fabric Loader 0.20.1 and Fabric API 0.170.0+26.3. The compatibility metadata uses `~26.3`, which Fabric Loader resolves as `>=26.3 <26.4`.
+This branch is being prepared for Minecraft 26.4.1 with Fabric Loader 0.20.1 and Fabric API 0.170.1+26.4.1. The compatibility metadata uses `~26.4`, which Fabric Loader resolves as `>=26.4 <26.5`.
 
 Shader packs are not specially integrated. Blocks that emit light use vanilla Minecraft light emission, which most shader packs can read normally, but emissive visuals still depend on the shader/resource-pack setup.
 
 ## Distribution Notes
 
-If you share this build, label it clearly as an unofficial Fabric port for Minecraft 26.3.x and include or link to the matching source code for this branch.
+If you share this build, label it clearly as an unofficial Fabric port for Minecraft 26.4.x and include or link to the matching source code for this branch.
 
 The project declares GNU GPL 3.0 licensing. See [LICENSE](LICENSE).
 

@@ -37,7 +37,7 @@ public class BouncyMushroomBlock extends CustomWoodBlock {
         if (movement.y < -0.0) {
             if (movement.y < -.35) {
                 BlockPos entityPos = new BlockPos(pEntity.getBlockX(), pEntity.getBlockY(), pEntity.getBlockZ());
-                pEntity.level().playSound(null, entityPos, SoundEvents.SHROOMLIGHT_PLACE, SoundSource.BLOCKS , Math.min(2.0f,  (float)(movement.y * -1.0f)), Math.max(Math.min(2.0f,  (float)(movement.y * -1.3f)), 0.8f));
+                pEntity.level().playSound(null, entityPos, SoundEvents.SHROOMLIGHT.placeSound().orElseThrow().value(), SoundSource.BLOCKS , Math.min(2.0f,  (float)(movement.y * -1.0f)), Math.max(Math.min(2.0f,  (float)(movement.y * -1.3f)), 0.8f));
             }
             double $$2 = pEntity instanceof LivingEntity ? 1.0 : 0.8;
             pEntity.setDeltaMovement(movement.x, -movement.y * $$2, movement.z);

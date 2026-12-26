@@ -1,4 +1,4 @@
-# Recetas de Cluttered 3.0.3 para Minecraft 26.3.x (es_CL)
+# Recetas de Cluttered 3.0.3 para Minecraft 26.4.x (es_CL)
 
 Documento de apoyo generado desde `src/generated/resources/data/cluttered/recipe`.
 
