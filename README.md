@@ -12,13 +12,13 @@ This branch targets:
 
 - Minecraft 26.4.x
 - Fabric Loader 0.20.1 or newer
-- Fabric API 0.170.0 or newer
+- Fabric API 0.169.4 or newer
 - Java 25
 
 The generated jar uses an `unofficial` suffix so it is easy to distinguish from official releases:
 
 ```text
-build/libs/cluttered-3.0.3-26.4.x-0.1.0-fabric-unofficial.jar
+build/libs/cluttered-3.0.3-26.4.x-0.1.1-fabric-unofficial.jar
 ```
 
 This is not an official upstream release, and it is not a Forge jar.

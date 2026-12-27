@@ -1,4 +1,4 @@
-# 🚀 Cluttered 3.0.3 - Fabric 26.4.x Unofficial Port
+# 🐛 Cluttered 3.0.3 - Fabric 26.4.x Unofficial Port
 
 This is an unofficial Fabric port of Cluttered 3.0.3 for Minecraft 26.4.x.
 
@@ -7,7 +7,7 @@ This is an unofficial Fabric port of Cluttered 3.0.3 for Minecraft 26.4.x.
 - Minecraft: 26.4.x
 - Minecraft metadata range: `~26.4` (`>=26.4 <26.5`)
 - Fabric Loader: 0.20.1 or newer
-- Fabric API: 0.170.0 or newer
+- Fabric API: 0.169.4 or newer
 - Java: 25
 - Loader: Fabric only
 
@@ -15,28 +15,21 @@ This build is not a Forge jar and is not an official upstream release.
 
 ## 🧱 Included Artifacts
 
-- `cluttered-3.0.3-26.4.x-0.1.0-fabric-unofficial.jar`
-- `cluttered-3.0.3-26.4.x-0.1.0-fabric-unofficial-sources.jar`
-
-## ✨ Highlights
-
-- Updated the baseline to Minecraft 26.4.1, Fabric Loader 0.20.1, Fabric API 0.170.1+26.4.1, Loom 1.20.2, and Gradle 9.9.4.
-- Migrated block sounds, map colors, and wood types to the 26.4 APIs.
-- Adapted tree growers, leaves, fluids, and client renderer registration to 26.4.
-- Record players and the radio enter the new playlist mode when placed under a chest, like the vanilla jukebox.
-- Includes all the content and fixes from the 26.3.x port.
+- `cluttered-3.0.3-26.4.x-0.1.1-fabric-unofficial.jar`
+- `cluttered-3.0.3-26.4.x-0.1.1-fabric-unofficial-sources.jar`
 
 ## 🐛 Fixes
 
-- Moved the eight Tarrey Town planters to a new base model, since Minecraft 26.4 removed the previous one.
+- Cluttered now starts on Minecraft 26.4 with Fabric API 0.169.4+26.4. The previous build asked for Fabric API 0.170.0, which has no build labeled for 26.4, so the game refused to start.
+
+There are no content changes since 0.1.0.
 
 ## 🧪 Testing Status
 
 - `sh ./gradlew build` completed successfully against the 26.4.1 baseline.
-- 26 automated server checks passed on both 26.4 and 26.4.1, covering recipes, loot tables, beds, tree growth, sapling sources, planters, the hand drill, and record players.
-- Automated client checks on 26.4.1 covered block lighting and animations with and without Complementary Reimagined, planters, shelf candle sounds, chairs, and editing 30 signs.
-- Turning Complementary Reimagined on and off five times in a row with the game open did not crash.
-- The jar was placed in `TestFabric264/mods`, and that instance started without errors in its log.
+- 26 automated server checks passed with this jar on Minecraft 26.4 with Fabric API 0.169.4+26.4, and on 26.4.1 with 0.169.4+26.4.1 and 0.170.1+26.4.1.
+- The client started, loaded a world, and saved 30 edited signs on 26.4 with 0.169.4+26.4 and on 26.4.1 with 0.170.1+26.4.1.
+- The jar was placed in `TestFabric264/mods`.
 
 ## 📝 Notes
 
