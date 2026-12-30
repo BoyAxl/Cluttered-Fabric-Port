@@ -2,10 +2,12 @@ package net.redchujelly.cluttered.item;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -14,9 +16,16 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.piston.MovingPistonBlock;
+import net.minecraft.world.level.block.piston.PistonBaseBlock;
+import net.minecraft.world.level.block.piston.PistonHeadBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.ChestType;
 
+import net.redchujelly.cluttered.Cluttered;
 import net.redchujelly.cluttered.block.custom.BracketBlock;
 import net.redchujelly.cluttered.block.multiblock.MultiblockPlacer;
 import net.redchujelly.cluttered.setup.BlockRegistration;
@@ -348,9 +357,16 @@ public class HandDrillItem extends Item {
     public InteractionResult useOn(UseOnContext pContext) {
         Level level = pContext.getLevel();
         BlockPos pos = pContext.getClickedPos();
+        Player player = pContext.getPlayer();
         BlockState state = level.getBlockState(pos);
+        if (!canModifyBlock(level, pos, player, state, pContext.getClickedFace(), pContext.getItemInHand())) {
+            return InteractionResult.PASS;
+        }
         BlockState nextState = getNextBlock(state);
-        if (pContext.getPlayer().isCrouching()){
+        if (player.isCrouching()){
+            if (!canCrouchRotate(state)) {
+                return InteractionResult.PASS;
+            }
             if (!level.isClientSide()) {
                 if (state.getBlock() instanceof MultiblockPlacer || state.getBlock() instanceof BedBlock){
                     return InteractionResult.CONSUME;
@@ -388,6 +404,38 @@ public class HandDrillItem extends Item {
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
+    }
+
+    private static boolean canModifyBlock(Level level, BlockPos pos, @Nullable Player player, BlockState state,
+                                          Direction clickedFace, ItemStack stack) {
+        if (player == null || !player.mayBuild()) {
+            return false;
+        }
+        if (!level.mayInteract(player, pos) || !player.mayUseItemAt(pos, clickedFace, stack)) {
+            return false;
+        }
+        return state.getDestroySpeed(level, pos) >= 0.0F;
+    }
+
+    private static boolean canCrouchRotate(BlockState state) {
+        Block block = state.getBlock();
+        if (block instanceof DoorBlock || block instanceof PistonHeadBlock || block instanceof MovingPistonBlock) {
+            return false;
+        }
+        if (block instanceof PistonBaseBlock
+                && state.hasProperty(PistonBaseBlock.EXTENDED)
+                && state.getValue(PistonBaseBlock.EXTENDED)) {
+            return false;
+        }
+        if (block instanceof ChestBlock
+                && state.hasProperty(ChestBlock.TYPE)
+                && state.getValue(ChestBlock.TYPE) != ChestType.SINGLE) {
+            return false;
+        }
+        if (state.hasBlockEntity() && !Cluttered.MODID.equals(BuiltInRegistries.BLOCK.getKey(block).getNamespace())) {
+            return false;
+        }
+        return true;
     }
 
     private static void facingRotation(BlockState state, Level level, BlockPos pos) {

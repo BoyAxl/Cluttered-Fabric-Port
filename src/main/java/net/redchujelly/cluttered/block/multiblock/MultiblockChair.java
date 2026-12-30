@@ -39,6 +39,17 @@ public class MultiblockChair extends MultiblockPlacer{
 
     @Override
     protected InteractionResult useItemOn(net.minecraft.world.item.ItemStack pUsedStack, BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit) {
+        if (!pLevel.isClientSide() && pState.getValue(OCCUPIED) && !pPlayer.isShiftKeyDown()) {
+            boolean hasSeatedChair = !pLevel.getEntitiesOfClass(
+                    ChairEntity.class,
+                    new AABB(pPos).inflate(0.5, 1.5, 0.5),
+                    ChairEntity::isVehicle
+            ).isEmpty();
+            if (!hasSeatedChair) {
+                pState = pState.setValue(OCCUPIED, false);
+                pLevel.setBlock(pPos, pState, 2);
+            }
+        }
         if (!pState.getValue(OCCUPIED) && !pPlayer.isShiftKeyDown()){
             Direction sittingDirection = pState.getValue(FACING).getOpposite();
             if (pLevel.isClientSide()) {
