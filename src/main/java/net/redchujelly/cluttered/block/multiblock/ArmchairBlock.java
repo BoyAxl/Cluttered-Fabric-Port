@@ -38,10 +38,13 @@ public class ArmchairBlock extends MultiblockChair{
 
     @Override
     protected InteractionResult useItemOn(net.minecraft.world.item.ItemStack pUsedStack, BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit) {
-        if (!pLevel.isClientSide() && pState.getValue(OCCUPIED) && !pPlayer.isShiftKeyDown()) {
-            BlockPos otherHalf = getOtherHalfPos(pState, pPos);
-            BlockState otherHalfState = pLevel.getBlockState(otherHalf);
-            boolean otherHalfReal = otherHalfState.is(this.asBlock());
+        BlockPos otherHalf = getOtherHalfPos(pState, pPos);
+        BlockState otherHalfState = pLevel.getBlockState(otherHalf);
+        boolean otherHalfReal = otherHalfState.is(this.asBlock());
+        boolean otherHalfOccupied = otherHalfReal && otherHalfState.hasProperty(OCCUPIED) && otherHalfState.getValue(OCCUPIED);
+        boolean occupied = pState.getValue(OCCUPIED) || otherHalfOccupied;
+
+        if (!pLevel.isClientSide() && occupied && !pPlayer.isShiftKeyDown()) {
             AABB searchBox = otherHalfReal
                     ? new AABB(pPos).minmax(new AABB(otherHalf)).inflate(0.0, 1.5, 0.0)
                     : new AABB(pPos).inflate(0.0, 1.5, 0.0);
@@ -54,23 +57,23 @@ public class ArmchairBlock extends MultiblockChair{
             if (!hasSeatedChair) {
                 pState = pState.setValue(OCCUPIED, false);
                 pLevel.setBlock(pPos, pState, 2);
-                if (otherHalfReal && otherHalfState.hasProperty(OCCUPIED) && otherHalfState.getValue(OCCUPIED)) {
-                    pLevel.setBlock(otherHalf, otherHalfState.setValue(OCCUPIED, false), 2);
+                if (otherHalfOccupied) {
+                    otherHalfState = otherHalfState.setValue(OCCUPIED, false);
+                    pLevel.setBlock(otherHalf, otherHalfState, 2);
                 }
+                occupied = false;
             }
         }
-        if (!pState.getValue(OCCUPIED) && !pPlayer.isShiftKeyDown()){
+        if (!occupied && !pPlayer.isShiftKeyDown()){
             Direction sittingDirection = pState.getValue(FACING).getOpposite();
             if (pLevel.isClientSide()) {
                 ChairEntity.snapPassengerRotation(pPlayer, sittingDirection);
             } else {
-                BlockPos otherHalf = getOtherHalfPos(pState, pPos);
-                boolean otherHalfReal = pLevel.getBlockState(otherHalf).is(this.asBlock());
                 float[] seatOffset = getSeatXZOffset(pState, pPos);
 
                 pLevel.setBlock(pPos, pState.setValue(OCCUPIED, true), 2);
                 if (otherHalfReal){
-                    pLevel.setBlock(otherHalf, pLevel.getBlockState(otherHalf).setValue(OCCUPIED, true), 2);
+                    pLevel.setBlock(otherHalf, otherHalfState.setValue(OCCUPIED, true), 2);
                 }
                 ChairEntity seat = new ChairEntity(EntityTypeRegistration.CHAIR_ENTITY.get(), pLevel, pPos, sittingDirection);
                 seat.setPos(pPos.getX() + .5f + seatOffset[0], pPos.getY() - 1 + getSeatOffset(), pPos.getZ() +.5f + seatOffset[1]);
@@ -80,6 +83,19 @@ public class ArmchairBlock extends MultiblockChair{
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
+    }
+
+    @Override
+    protected void affectNeighborsAfterRemoval(BlockState pState, net.minecraft.server.level.ServerLevel pLevel, BlockPos pPos, boolean pMovedByPiston) {
+        BlockPos otherHalf = getOtherHalfPos(pState, pPos);
+        AABB searchBox = new AABB(pPos).minmax(new AABB(otherHalf)).inflate(0.0, 1.5, 0.0);
+        for (ChairEntity chair : pLevel.getEntitiesOfClass(
+                ChairEntity.class,
+                searchBox,
+                chair -> pPos.equals(chair.getChairPos()) || otherHalf.equals(chair.getChairPos())
+        )) {
+            chair.kill(pLevel);
+        }
     }
 
     @Override
@@ -110,7 +126,7 @@ public class ArmchairBlock extends MultiblockChair{
         };
     }
 
-    private BlockPos getOtherHalfPos(BlockState state1, BlockPos pos1){
+    public BlockPos getOtherHalfPos(BlockState state1, BlockPos pos1){
         int part = getMultiblockPartValue(state1);
         Direction facing = state1.getValue(FACING);
 

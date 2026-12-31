@@ -96,7 +96,11 @@ public class ChairBlock extends CustomHorizontalBlock implements SimpleWaterlogg
 
     @Override
     protected void affectNeighborsAfterRemoval(BlockState pState, net.minecraft.server.level.ServerLevel pLevel, BlockPos pPos, boolean pMovedByPiston) {
-        List<ChairEntity> chairBlocks = pLevel.getEntitiesOfClass(ChairEntity.class, new AABB(pPos));
+        List<ChairEntity> chairBlocks = pLevel.getEntitiesOfClass(
+                ChairEntity.class,
+                new AABB(pPos).inflate(0.0, 1.5, 0.0),
+                chair -> pPos.equals(chair.getChairPos())
+        );
         for (ChairEntity chair : chairBlocks){
             chair.kill(pLevel);
         }

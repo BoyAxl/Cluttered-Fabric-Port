@@ -22,6 +22,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.redchujelly.cluttered.item.HandDrillItem;
 import net.redchujelly.cluttered.setup.ItemRegistration;
 import org.jetbrains.annotations.Nullable;
 
@@ -52,7 +53,9 @@ public class GarlandBlock extends SmallFurnitureBlock{
 
     @Override
     protected InteractionResult useItemOn(net.minecraft.world.item.ItemStack pUsedStack, BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit) {
-        if (pPlayer.getItemInHand(pHand).is(ItemRegistration.HAND_DRILL.get()) && !pPlayer.isCrouching()){
+        if (pPlayer.getItemInHand(pHand).is(ItemRegistration.HAND_DRILL.get())
+                && !pPlayer.isCrouching()
+                && HandDrillItem.canModifyBlock(pLevel, pPos, pPlayer, pState, pHit.getDirection(), pUsedStack)){
             if (!pLevel.isClientSide()){
                 GarlandOffset oldOffset = pState.getValue(GarlandBlock.OFFSET);
                 GarlandOffset newOffset = OFFSET_MAP.get(oldOffset);

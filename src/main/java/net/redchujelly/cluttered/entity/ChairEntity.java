@@ -13,8 +13,13 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.AABB;
+import net.redchujelly.cluttered.block.custom.furniture.ChairBlock;
+import net.redchujelly.cluttered.block.multiblock.ArmchairBlock;
+import net.redchujelly.cluttered.block.multiblock.MultiblockChair;
 
 public class ChairEntity extends Entity {
 
@@ -28,7 +33,7 @@ public class ChairEntity extends Entity {
 
     public ChairEntity(EntityType<?> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
-        CHAIR_POS = new BlockPos(0, 0, 0);
+        CHAIR_POS = null;
         CHAIR_LEVEL = pLevel;
     }
     public ChairEntity(EntityType<?> pEntityType, Level pLevel, BlockPos pos) {
@@ -44,6 +49,12 @@ public class ChairEntity extends Entity {
 
     public BlockPos getChairPos() {
         return CHAIR_POS;
+    }
+
+    public static boolean isChairState(BlockState state) {
+        Block block = state.getBlock();
+        return (block instanceof ChairBlock || block instanceof MultiblockChair)
+                && state.hasProperty(BlockStateProperties.OCCUPIED);
     }
 
     private void setSittingDirection(Direction sittingDirection) {
@@ -99,19 +110,31 @@ public class ChairEntity extends Entity {
     @Override
     public void tick() {
         super.tick();
-        if (level().isClientSide() || tickCount < 2) {
+        if (level().isClientSide()) {
             return;
         }
-        boolean chairPresent = isPlausibleChairPos(CHAIR_POS)
-                && CHAIR_LEVEL.getBlockState(CHAIR_POS).hasProperty(BlockStateProperties.OCCUPIED);
-        if (!isVehicle() || !chairPresent) {
-            if (isVehicle()) {
+        BlockState chairState = isPlausibleChairPos(CHAIR_POS) ? CHAIR_LEVEL.getBlockState(CHAIR_POS) : null;
+        boolean chairPresent = chairState != null && isChairState(chairState);
+        if (isVehicle() && chairPresent) {
+            if (hasHigherPrioritySeatedChair(CHAIR_POS, chairState)) {
                 ejectPassengers();
+                if (!isRemoved()) {
+                    discard();
+                }
+                return;
             }
-            if (!isRemoved()) {
-                clearChair();
-                discard();
-            }
+            ensureChairOccupied(CHAIR_POS, chairState);
+            return;
+        }
+        if (tickCount < 2) {
+            return;
+        }
+        if (isVehicle()) {
+            ejectPassengers();
+        }
+        if (!isRemoved()) {
+            clearChair();
+            discard();
         }
     }
 
@@ -134,9 +157,60 @@ public class ChairEntity extends Entity {
             return;
         }
         BlockState chair = CHAIR_LEVEL.getBlockState(CHAIR_POS);
-        if (chair.hasProperty(BlockStateProperties.OCCUPIED)) {
+        if (isChairState(chair) && !hasOtherSeatedChair(CHAIR_POS, chair)) {
             CHAIR_LEVEL.setBlock(CHAIR_POS, chair.setValue(BlockStateProperties.OCCUPIED, false), 2);
         }
+    }
+
+    private void ensureChairOccupied(BlockPos pos, BlockState state) {
+        if (!state.getValue(BlockStateProperties.OCCUPIED)) {
+            CHAIR_LEVEL.setBlock(pos, state.setValue(BlockStateProperties.OCCUPIED, true), 2);
+        }
+        BlockPos otherHalf = getOtherArmchairHalf(pos, state);
+        if (otherHalf != null) {
+            BlockState otherState = CHAIR_LEVEL.getBlockState(otherHalf);
+            if (otherState.is(state.getBlock())
+                    && otherState.hasProperty(BlockStateProperties.OCCUPIED)
+                    && !otherState.getValue(BlockStateProperties.OCCUPIED)) {
+                CHAIR_LEVEL.setBlock(otherHalf, otherState.setValue(BlockStateProperties.OCCUPIED, true), 2);
+            }
+        }
+    }
+
+    private boolean hasHigherPrioritySeatedChair(BlockPos pos, BlockState state) {
+        return hasMatchingSeatedChair(pos, state, true);
+    }
+
+    private boolean hasOtherSeatedChair(BlockPos pos, BlockState state) {
+        return hasMatchingSeatedChair(pos, state, false);
+    }
+
+    private boolean hasMatchingSeatedChair(BlockPos pos, BlockState state, boolean requireHigherPriority) {
+        BlockPos otherHalf = getOtherArmchairHalf(pos, state);
+        AABB searchBox = otherHalf != null
+                ? new AABB(pos).minmax(new AABB(otherHalf)).inflate(0.0, 1.5, 0.0)
+                : new AABB(pos).inflate(0.0, 1.5, 0.0);
+        return !CHAIR_LEVEL.getEntitiesOfClass(
+                ChairEntity.class,
+                searchBox,
+                other -> other != this
+                        && !other.isRemoved()
+                        && other.isVehicle()
+                        && (pos.equals(other.getChairPos()) || (otherHalf != null && otherHalf.equals(other.getChairPos())))
+                        && (!requireHigherPriority
+                                || other.tickCount > this.tickCount
+                                || (other.tickCount == this.tickCount && other.getId() < this.getId()))
+        ).isEmpty();
+    }
+
+    private BlockPos getOtherArmchairHalf(BlockPos pos, BlockState state) {
+        if (state.getBlock() instanceof ArmchairBlock armchair) {
+            BlockPos otherHalf = armchair.getOtherHalfPos(state, pos);
+            if (CHAIR_LEVEL.getBlockState(otherHalf).is(state.getBlock())) {
+                return otherHalf;
+            }
+        }
+        return null;
     }
 
     private boolean isPlausibleChairPos(BlockPos pos) {
@@ -144,12 +218,12 @@ public class ChairEntity extends Entity {
     }
 
     private BlockPos inferNearbyChairPos() {
-        BlockPos base = BlockPos.containing(getX(), Math.floor(getY() + 0.5), getZ());
-        if (CHAIR_LEVEL.getBlockState(base).hasProperty(BlockStateProperties.OCCUPIED)) {
-            return base;
+        BlockPos expected = BlockPos.containing(getX(), Math.floor(getY() + 0.625), getZ());
+        if (isChairState(CHAIR_LEVEL.getBlockState(expected))) {
+            return expected;
         }
-        BlockPos above = base.above();
-        if (CHAIR_LEVEL.getBlockState(above).hasProperty(BlockStateProperties.OCCUPIED)) {
+        BlockPos above = expected.above();
+        if (isChairState(CHAIR_LEVEL.getBlockState(above))) {
             return above;
         }
         return null;
