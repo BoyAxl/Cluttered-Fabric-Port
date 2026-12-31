@@ -45,8 +45,8 @@ public class ChairBlock extends CustomHorizontalBlock implements SimpleWaterlogg
         if (!pLevel.isClientSide() && pState.getValue(OCCUPIED) && !pPlayer.isShiftKeyDown()) {
             boolean hasSeatedChair = !pLevel.getEntitiesOfClass(
                     ChairEntity.class,
-                    new AABB(pPos).inflate(0.5, 1.5, 0.5),
-                    ChairEntity::isVehicle
+                    new AABB(pPos).inflate(0.0, 1.5, 0.0),
+                    chair -> chair.isVehicle() && pPos.equals(chair.getChairPos())
             ).isEmpty();
             if (!hasSeatedChair) {
                 pState = pState.setValue(OCCUPIED, false);

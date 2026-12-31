@@ -42,6 +42,10 @@ public class ChairEntity extends Entity {
         setSittingDirection(sittingDirection);
     }
 
+    public BlockPos getChairPos() {
+        return CHAIR_POS;
+    }
+
     private void setSittingDirection(Direction sittingDirection) {
         absSnapRotationTo(sittingDirection.toYRot(), 0.0F);
     }

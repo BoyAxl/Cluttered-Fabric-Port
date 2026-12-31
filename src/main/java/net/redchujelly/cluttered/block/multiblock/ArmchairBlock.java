@@ -9,6 +9,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -37,6 +38,27 @@ public class ArmchairBlock extends MultiblockChair{
 
     @Override
     protected InteractionResult useItemOn(net.minecraft.world.item.ItemStack pUsedStack, BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit) {
+        if (!pLevel.isClientSide() && pState.getValue(OCCUPIED) && !pPlayer.isShiftKeyDown()) {
+            BlockPos otherHalf = getOtherHalfPos(pState, pPos);
+            BlockState otherHalfState = pLevel.getBlockState(otherHalf);
+            boolean otherHalfReal = otherHalfState.is(this.asBlock());
+            AABB searchBox = otherHalfReal
+                    ? new AABB(pPos).minmax(new AABB(otherHalf)).inflate(0.0, 1.5, 0.0)
+                    : new AABB(pPos).inflate(0.0, 1.5, 0.0);
+            boolean hasSeatedChair = !pLevel.getEntitiesOfClass(
+                    ChairEntity.class,
+                    searchBox,
+                    chair -> chair.isVehicle()
+                            && (pPos.equals(chair.getChairPos()) || (otherHalfReal && otherHalf.equals(chair.getChairPos())))
+            ).isEmpty();
+            if (!hasSeatedChair) {
+                pState = pState.setValue(OCCUPIED, false);
+                pLevel.setBlock(pPos, pState, 2);
+                if (otherHalfReal && otherHalfState.hasProperty(OCCUPIED) && otherHalfState.getValue(OCCUPIED)) {
+                    pLevel.setBlock(otherHalf, otherHalfState.setValue(OCCUPIED, false), 2);
+                }
+            }
+        }
         if (!pState.getValue(OCCUPIED) && !pPlayer.isShiftKeyDown()){
             Direction sittingDirection = pState.getValue(FACING).getOpposite();
             if (pLevel.isClientSide()) {
