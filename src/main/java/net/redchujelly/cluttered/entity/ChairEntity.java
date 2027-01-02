@@ -69,6 +69,12 @@ public class ChairEntity extends Entity {
 
     @Override
     protected void removePassenger(Entity pPassenger) {
+        if (this.level().isClientSide()) {
+            // The client ejects and re-adds passengers on every passenger sync, so only the server may discard the seat.
+            super.removePassenger(pPassenger);
+            return;
+        }
+
         this.teleportTo(this.getX(), this.getY() + 0.5f, this.getZ());
         super.removePassenger(pPassenger);
         clearChair();

@@ -15,20 +15,20 @@ This build is not a Forge jar and is not an official upstream release.
 
 ## 🧱 Included Artifacts
 
-- `cluttered-3.0.3-26.4.x-0.1.1-fabric-unofficial.jar`
-- `cluttered-3.0.3-26.4.x-0.1.1-fabric-unofficial-sources.jar`
+- `cluttered-3.0.3-26.4.x-0.1.2-fabric-unofficial.jar`
+- `cluttered-3.0.3-26.4.x-0.1.2-fabric-unofficial-sources.jar`
 
 ## 🐛 Fixes
 
-- Cluttered now starts on Minecraft 26.4 with Fabric API 0.169.4+26.4. The previous build asked for Fabric API 0.170.0, which has no build labeled for 26.4, so the game refused to start.
+- Sitting on a Cluttered chair no longer makes the player rubberband or get stuck. You can dismount normally again, without having to reconnect.
 
-There are no content changes since 0.1.0.
+There are no content changes since 0.1.1.
 
 ## 🧪 Testing Status
 
 - `sh ./gradlew build` completed successfully against the 26.4.1 baseline.
-- 26 automated server checks passed with this jar on Minecraft 26.4 with Fabric API 0.169.4+26.4, and on 26.4.1 with 0.169.4+26.4.1 and 0.170.1+26.4.1.
-- The client started, loaded a world, and saved 30 edited signs on 26.4 with 0.169.4+26.4 and on 26.4.1 with 0.170.1+26.4.1.
+- The same released jar was tested in-game on Minecraft 26.4 with Fabric API 0.169.4+26.4 and on 26.4.1 with 0.170.1+26.4.1.
+- On both versions, sitting and dismounting worked in singleplayer and on a dedicated server, and dismounting worked after reconnecting to a singleplayer world.
 - The jar was placed in `TestFabric264/mods`.
 
 ## 📝 Notes
